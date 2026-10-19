@@ -8,3 +8,4 @@ dist/
 .DS_Store
 .pi-loop.json
 .pi-loop.json.lock
+.blume-verify/

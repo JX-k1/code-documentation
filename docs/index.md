@@ -16,6 +16,8 @@ kind: overview
 | [Agent 接入](/agent-access) | MCP 工具、精确筛选、Markdown 读取 |
 | [ESP32](/esp32) | ESP-IDF、IoT 组件、BOX 与第三方 S3 板资料 |
 | [补充与扩展](/contributing) | 新增页面、来源记录和芯片模块 |
+| [更新日志](/changelog) | 从 GitHub Releases 读取的项目正式发布记录 |
+| [版本发布](/releases) | 发布流程、版本含义与历史文档的启用条件 |
 | [Docker 部署](/deployment) | 容器运行、端口与域名配置、更新和验证 |
 
 ## 使用原则

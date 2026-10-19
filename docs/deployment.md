@@ -34,6 +34,8 @@ docker compose up -d --wait --wait-timeout 600
 | 文档 MCP | `http://localhost:4322/mcp` |
 | LLM 索引 | `http://localhost:4322/llms.txt` |
 | 完整 LLM 文档 | `http://localhost:4322/llms-full.txt` |
+| 更新日志 | `http://localhost:4322/changelog` |
+| 更新日志 Markdown | `http://localhost:4322/changelog.md` |
 | 首页 Markdown | `http://localhost:4322/index.md` |
 
 ## 更新文档和代码
@@ -48,6 +50,16 @@ docker compose up -d --wait --wait-timeout 600
 启动脚本每次重新校验并构建挂载的内容。依赖指纹由 `package.json`、`package-lock.json`、`.npmrc`、Node 版本和运行平台组成；指纹没变时复用依赖，发生变化时执行 `npm ci`。新增模块、页面或来源不需要制作应用镜像。
 
 运行中编辑 Markdown 不会立即发布，重启后才生成新的页面、检索索引和 LLM 索引。需要逐次编辑即时预览时，使用 [本地开发流程](/contributing)。
+
+## 同步 GitHub 发布记录
+
+[更新日志](/changelog) 在构建时读取 `JX-t11/code-documentation` 的正式 GitHub Releases，跳过草稿和预发布版本。发布新的 Release 或修改发布说明后，执行上面的重启和等待命令；运行中的站点不会自动轮询 GitHub。发布流程见 [版本发布](/releases)。
+
+公共仓库可以匿名读取。需要提高 API 请求额度或认证时，在部署环境或已忽略的 `.env` 中设置 `GITHUB_TOKEN`，由 Compose 传给构建进程；令牌值不写入配置、正文或提交。修改环境变量后按下文命令重新创建容器。
+
+Blume 把远端内容缓存到 `.blume/cache/`，该目录由项目数据卷保留。API 不可用时，单独执行 `blume build` 可能在警告后使用旧缓存，首次获取失败也可能继续构建而没有更新日志。**当前 Docker 启动先运行 `blume validate --strict`，这类远端源警告会阻止启动，即使有缓存也需要先解决网络、认证或额度问题。** 健康检查只检查首页；成功部署后还要运行完整 smoke，并用 `DOCS_EXPECT_RELEASE` 核对预期标签，不把页面可用当作发布记录已同步。
+
+设置 `DOCS_SITE_URL` 为实际可访问的绝对地址后，构建会额外生成 `/changelog/rss.xml`。未配置该地址的本地部署保留时间线、正文和 Markdown，RSS 在配置站点地址后验证。
 
 ## 更新上游 Node 镜像
 
@@ -139,7 +151,7 @@ DOCS_BASE_URL=http://localhost:4322 npm run test:smoke
 docker compose exec -e DOCS_BASE_URL=http://127.0.0.1:4321 docs npm run test:smoke
 ```
 
-该检查覆盖页面、Markdown、LLM 索引、MCP 四个工具与中文检索。HTTP 健康检查只确认页面可访问。
+该检查覆盖页面、Markdown、LLM 索引、MCP 四个工具、中文检索和更新日志。设置了 `DOCS_SITE_URL` 时还会检查 RSS；使用宿主机命令时，需把与构建时相同的 `DOCS_SITE_URL` 一并传入。需要确认某次发布已经同步时，可额外设置 `DOCS_EXPECT_RELEASE=v0.1.0`（替换为本次标签）。HTTP 健康检查只确认页面可访问。
 
 ## 停止服务
 

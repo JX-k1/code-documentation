@@ -28,6 +28,7 @@
 | `scripts/check-sources.mjs` | 来源清单、页面归属与本地来源的实际校验规则 |
 | `docs/agent-access.md` | MCP 调用与筛选语义 |
 | `docs/deployment.md` | Docker 启动、内容发布及依赖更新 |
+| `docs/releases.md` | 项目版本、Release 正文、发布顺序与真实内容验收 |
 
 执行命令前确认当前目录是本项目根目录，即存在 `package.json` 和 `blume.config.ts` 的目录。文档中的 `llm_train/code-workplace/code-documentation` 是工作区位置，不是在项目内再次拼接的相对路径。
 
@@ -37,7 +38,8 @@
 
 | 内容 | 位置与规则 |
 | --- | --- |
-| 知识库使用、贡献、部署等公共说明 | `docs/*.md`，使用 `type: doc` |
+| 知识库使用、贡献、部署等公共说明 | `docs/*.md`，使用 `type: doc`；发布维护指南为 `docs/releases.md`（`/releases`） |
+| 项目发布记录 | 本项目 GitHub Releases，经原生 source 生成 `type: changelog`；不在 `docs/changelog/` 复制 |
 | 芯片生态资料 | `docs/<module>/...`，使用 `type: knowledge` |
 | 模块入口与版本地图 | `docs/<module>/index.md`、`versions.md` |
 | 官方资料地图、必要的原文导入 | `official/` |
@@ -111,6 +113,8 @@ kind: guide
 
 其中 `kind` 只允许 `overview`、`guide`、`standard`。公共说明必须直接位于 `docs/` 根目录。
 
+发布记录使用 Blume **内置 `type: changelog`**，由 GitHub Releases source 生成标题、日期、版本与正文。不为 Release 扩展知识资料 schema，不附加 `module`、`chip`、`framework`、`sdkVersion`、`kind`、`provenance`、`sources`、`reviewStatus` 等资料字段；不要把 Release 标为 `knowledge` 或伪造来源登记。查询发布记录使用 `contentTypes: ["changelog"]`，技术结论继续读取当前 `knowledge` 的来源、适用范围和验证边界。tag `v0.1.0` 归一化为 `changelog.version: "0.1.0"`，路由为 `/changelog/v0-1-0`；SDK 与 MCP 归档版本仍分别管理。`list_pages` / `search_docs` 返回各 Release，自动 `/changelog` 索引仅由 `get_page` 读取；`llms.txt` 列出 Release 链接，`llms-full.txt` 收录去掉 frontmatter 的正文。
+
 ### 检索字段的影响
 
 `module`、`chip`、`framework`、`sdkVersion`、`kind`、`provenance`、`reviewStatus` 是模块资料的 facets。MCP 的 `filters` 区分大小写并精确匹配；多个键需同时满足。
@@ -121,6 +125,8 @@ kind: guide
 - `sources` 是追溯信息，不是当前 facet。新增检索字段须同步修改 `lib/content-schema.mjs`、Agent 接入说明及受影响的测试。
 
 ## 6. 来源登记与事实核对
+
+来源清单检查只扫描本地 `docs/`，不扫描远端生成的 Release 内容；Release 不能替代来源审核，也不能据此给资料页标记 `source-checked`。
 
 来源清单为 `sources/<module>.json`，顶层必须包含 `schemaVersion: 1`、对应的 `module` 和非空 `sources` 数组。来源 ID 在模块内唯一，已有 ID 保持稳定。只允许当前检查器支持的三种来源：
 
@@ -154,7 +160,7 @@ kind: guide
 npm run new:module -- --id sample-chip --title "示例芯片" --description "资料范围"
 ```
 
-脚手架生成五个文件：模块注册、来源清单、概览、版本页和入门指南。模块 ID 使用小写字母、数字和连字符，以字母开头，不含连续或末尾连字符；不能占用 `index`、`mcp` 或已有公共页面路由，不能覆盖已有目标。
+脚手架生成五个文件：模块注册、来源清单、概览、版本页和入门指南。模块 ID 使用小写字母、数字和连字符，以字母开头，不含连续或末尾连字符；不能占用保留 ID `index`、`mcp`、`changelog` 或已有公共页面路由；`docs/releases.md` 同样会阻止 `releases` 作为模块名，不能覆盖已有目标。
 
 生成后依次补齐真实来源、三篇骨架页、所需主题、模块侧栏及 `docs/index.md` 的模块入口。清除占位文案；证据尚缺时保留 `pending` / `needs-review` 并明确缺口。模块从 `modules/*.json` 自动加载，通常无需修改 `blume.config.ts` 或 MCP；修改注册清单后重启开发服务，发布前重新构建。
 
@@ -164,15 +170,30 @@ npm run new:module -- --id sample-chip --title "示例芯片" --description "资
 
 依据 [Blume Versioning](https://useblume.dev/docs/content/versioning)，并已与本项目锁定的 Blume `2.2.4` 随包文档和实现核对。后续升级 Blume 时重新确认行为。
 
-### 区分三种版本
+### Git tag、Release、Changelog 与 SDK 的关系
 
-| 版本 | 本项目记录方式 | 用途 |
+| 对象 | 本项目记录方式 | 用途 |
 | --- | --- | --- |
+| 项目与文档的修改历史 | Git 提交 | 追踪正文、来源清单、模块注册、schema 与配置的完整变化 |
+| 项目发布点 | Git tag `vX.Y.Z` 指向已核对的提交 | 固定该次发布的项目状态；不自动创建可浏览的整站归档 |
+| 发布说明 | 本项目 GitHub Release 关联上述 tag | 说明该次范围、真实验证、风险与升级注意事项 |
+| 更新日志 | 原生 `githubReleases()` 将 Release 映射为 `type: changelog` | `/changelog` 展示正式发布；不是 SDK 兼容性证据 |
 | 资料适用的 SDK / 框架版本 | 页面 `sdkVersion`，以及来源清单的 `version` / `ref` | 判断 API、工程和硬件配置是否适用；各模块可独立演进 |
 | 知识库某次发布的整站快照 | Blume `versions`、`docs/<snapshot-id>/` | 保留某次文档发布时的内容，不等同于某个模块的 SDK 版本 |
-| 项目与文档的修改历史 | Git 提交，必要时用 Git tag 标记发布点 | 追踪正文、来源清单、模块注册、schema 与配置的完整变化 |
+
+Git 远端 `origin` 为 `https://github.com/JX-t11/code-documentation.git`。初始发布 `v0.1.0` 的 tag 对应提交 `45d9e37877e476bf3efc6051abfc35f4a835660f`，保持既有 tag / Release 不变。提交、推送、部署和创建新 tag / Release 按用户的授权范围执行；既有会话授权持续有效，不为已授权的步骤重复请求确认。普通内容修改不会自动创建新 tag 或 Release。
 
 当前 `blume.config.ts` **没有启用 `versions`**。日常补充资料或跟进 SDK 版本时，维护当前文档、来源及 `sdkVersion` 即可；不要因为增加一个 SDK 版本就复制整个站点。只有任务需要保留可浏览的知识库历史发布时，才实施整站快照。
+
+### 项目发布规则与顺序
+
+- 项目版本按 `vX.Y.Z` 递增：兼容的勘误、链接或小修订递增 patch；新增资料集合、模块或兼容能力递增 minor；不兼容路由、元数据或接口调整递增 major。`0.x` 阶段的不兼容变更至少递增 minor 并明确迁移影响；版本由本项目变化决定，不跟随 ESP-IDF 等 SDK 或 Blume 版本。
+- 发布正文以真实版本、基线提交和变更范围开头，列出新增 / 修复、受影响模块与 SDK 基线、实际执行的验证、未验证项目、风险及升级方法。使用 `/releases` 的模板；不把计划、静态来源审核、健康检查写成固件实测或完整发布验收。
+- 顺序是先整理当前文档与来源、核对差异并完成 check / 测试 / build，准备和审阅正文；获得发布授权后再核对提交和远端、创建并推送新 tag、用既有 tag 创建正式 Release；最后重新构建站点并核对实际发布内容。示例命令见 `docs/releases.md`，多行正文使用 `--notes-file`，先查本机 `gh` 帮助，不假定支持 `--verify-tag`。
+- 当前保留 `filesystem({ root: "docs" })`，并使用 `githubReleases({ prefix: "changelog", owner: "JX-t11", repo: "code-documentation", drafts: false, prereleases: false })`。它默认最多读取 100 条本项目 Releases，不追踪 Blume 上游；Blume 仍固定 `2.2.4`。`/changelog` 为生成页，标题“更新日志”，顶部 tab 为“文档 / 更新日志”，公共侧栏提供 `/releases` 维护指南。
+- Release API 在构建时读取，运行中的新 Release 需重建。Compose 按第 11 节先 `restart docs` 再 `up -d --wait --wait-timeout 600`，可选 `GITHUB_TOKEN` 提高公开 API 限额；不把令牌写入正文或配置代码。环境变量变化需要重新创建容器。
+- 独立 `blume build` 在 API 失败时可能告警后继续，回退 `.blume/cache/` 旧快照；首次无缓存也可能以空 changelog 构建成功。当前 `scripts/docker-start.sh` 先执行 `npm run check`，其中 `blume validate --strict` 会把 source 离线 / 不可用告警（`SOURCE_OFFLINE` / `SOURCE_UNAVAILABLE`）视为失败，因此当前 Docker 启动即使有缓存也会停止，不能把缓存当作重启成功的保证；保留严格策略，不通过修改启动脚本绕过。必须对照 GitHub 的真实 tag、标题、日期和正文检查 `/changelog`、条目页、Markdown 与 MCP；smoke 使用 `DOCS_EXPECT_RELEASE=v0.1.0`（新发布换实际 tag）归一化核对版本，不能只看健康状态。
+- `DOCS_SITE_URL` 为实际访问的绝对 URL 并重新构建后，提供 `/changelog/rss.xml`。本地验证可以使用 `http://localhost:4322`，公开部署使用正式地址；未配置时不生成 RSS，不设置虚构域名。验证时区分本地地址与公开部署。
 
 ### Blume 快照的实际行为
 
@@ -235,7 +256,7 @@ REFERENCE_CODE_ROOT=/path/to/reference-code npm run check:local
 DOCS_BASE_URL=http://localhost:4322 npm run test:smoke
 ```
 
-开发服务默认端口为 `4321`，用 `npm run test:smoke -- --dev` 验证；该模式不检查构建阶段才生成的 `/llms.txt` 与 `/llms-full.txt`。完整检查应针对构建后的 Node 服务、预览或 Docker 服务。
+开发服务默认端口为 `4321`，用 `npm run test:smoke -- --dev` 验证；该模式不检查构建阶段才生成的 `/llms.txt` 与 `/llms-full.txt`。完整检查应针对构建后的 Node 服务、预览或 Docker 服务。发布更新日志还须按 `docs/releases.md` 对照真实 Release 做内容 smoke：设置 `DOCS_EXPECT_RELEASE=v0.1.0`（新发布换实际 tag），脚本会归一化 tag 核对条目；未指定预期版本的通用 smoke 或健康检查不能替代发布记录验收。
 
 未运行的检查和缺失的参考库、工具链或硬件应如实说明，不宣称通过。交付报告至少说明改了什么、依据与适用版本、实际完成的验证、仍待核实的边界；无需逐条复述命令日志。
 

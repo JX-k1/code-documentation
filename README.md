@@ -82,7 +82,7 @@ docker compose exec -e DOCS_BASE_URL=http://127.0.0.1:4321 docs npm run test:smo
 docker compose down
 ```
 
-更新上游镜像时重新执行 `docker compose pull` 和启动命令。Blume 当前最新为 `2.2.4`，由项目锁文件管理；依赖升级使用 `npm install --save-exact blume@latest`，也可以按 [Docker 部署说明](docs/deployment.md) 使用单次容器更新锁文件。
+更新上游镜像时重新执行 `docker compose pull` 和启动命令。Blume 固定为 `2.2.4`，由项目锁文件管理；依赖升级使用 `npm install --save-exact blume@latest`，也可以按 [Docker 部署说明](docs/deployment.md) 使用单次容器更新锁文件。
 
 需要修改监听地址、端口或站点域名时，复制 `.env.example` 为 `.env` 后编辑；已有 `.env` 时直接修改，保留当前环境配置：
 
@@ -90,11 +90,26 @@ docker compose down
 | --- | --- | --- |
 | `DOCS_BIND_HOST` | `127.0.0.1` | 宿主机监听地址；需要局域网访问时可设为 `0.0.0.0` |
 | `DOCS_PORT` | `4322` | 宿主机端口，容器内固定为 `4321` |
-| `DOCS_SITE_URL` | 空 | 容器启动构建时使用的公开站点 URL，例如 `https://docs.example.com` |
+| `DOCS_SITE_URL` | 空 | 容器构建时的实际站点绝对 URL；本地可用 `http://localhost:4322`，未配置时不生成 RSS |
+| `GITHUB_TOKEN` | 空（可选） | 构建时读取 GitHub Releases API；公开仓库可匿名读取，令牌用于提高限额，不写入文档或配置代码 |
 
 修改 `.env` 后执行 `docker compose up -d --force-recreate --wait --wait-timeout 600`，重新创建容器以加载新环境并生成站点。远程客户端把 `localhost` 换成实际服务器地址；同一 Docker 网络中的客户端使用 `http://docs:4321/mcp`。
 
 如果宿主机报告 `all predefined address pools have been fully subnetted`，可以在 `.env` 中启用 `COMPOSE_FILE=compose.yaml:compose.network.yaml`，并将 `DOCS_NETWORK_SUBNET` 设置为已核对未占用的网段。普通环境无需启用此覆盖文件。完整操作和排错见 [Docker 部署说明](docs/deployment.md)。
+
+## 项目发布与更新日志
+
+Git 远端 `origin` 为 [JX-t11/code-documentation](https://github.com/JX-t11/code-documentation)，fetch / push URL 均为 `https://github.com/JX-t11/code-documentation.git`。初始发布 `v0.1.0` 的 tag 对应提交 `45d9e37877e476bf3efc6051abfc35f4a835660f`。后续提交、推送和发布按维护者授权范围执行，普通资料修改不会自动创建新 tag 或 Release，也不会改写已有发布。
+
+站点顶部“文档 / 更新日志”分别进入当前知识库与 `/changelog`。更新日志标题为“更新日志”，由 Blume 原生 `githubReleases({ prefix: "changelog", owner: "JX-t11", repo: "code-documentation" })` 读取**本项目**的 GitHub Releases，默认仅收录正式发布（排除 draft / prerelease），最多读取 100 条，filesystem `docs/` 文档源继续保留。公共侧栏的 `/releases` 是[发布维护指南](docs/releases.md)，不是另一份发布记录；不在 `docs/changelog/` 手工复制 Release，也不跟踪 Blume 上游发布。
+
+Release 自动映射为内置 `type: changelog`；例如 tag `v0.1.0` 归一化为 `changelog.version: "0.1.0"`，条目路由为 `/changelog/v0-1-0`。发布记录不附加 `module`、`chip`、`sdkVersion`、`reviewStatus` 等知识资料 facets。发布版本标记项目变化，SDK 基线继续读当前 `knowledge` 页面、来源与验证记录；当前没有启用 Blume `versions`，发布不需要复制整站。
+
+Releases 在构建时读取 API，运行中的站点不会自动获得新 Release。发布后需要重新构建；Compose 使用上文的 `docker compose restart docs` 再 `docker compose up -d --wait --wait-timeout 600`。独立 `blume build` 在 API 失败时可能告警后继续，使用 `.blume` 旧缓存，首次无缓存时也可能空列表构建成功；但当前 Docker 启动先执行 `npm run check`，其中 `blume validate --strict` 会将远端 source 的离线 / 不可用告警视为失败，即使有缓存也会停止启动，缓存不保证重启成功。保留该严格策略。验收使用 `DOCS_EXPECT_RELEASE=v0.1.0`（新发布时换为实际 tag）的 smoke 核对真实版本与正文，不能只看健康状态。RSS 在 `DOCS_SITE_URL` 设置为实际绝对地址并重新构建后可用；本地可用 `http://localhost:4322` 验证，公开部署使用正式地址。
+
+MCP `list_pages` / `search_docs` 返回各 Release 条目，自动 `/changelog` 索引仅可通过 `get_page` 读取；`llms.txt` 列出 Release 链接，`llms-full.txt` 收录去掉 frontmatter 的正文，原始元数据通过条目 Markdown 核对。
+
+发布原则、版本递增、正文模板、授权后的安全命令与验收步骤见 [docs/releases.md](docs/releases.md)。`npm run check` 的来源清单检查只扫描本地 `docs/`，远端 Release 不替代资料来源审核。
 
 ## 框架结构
 
@@ -121,6 +136,7 @@ code-documentation/
     ├── getting-started.md      # 阅读与检索流程
     ├── agent-access.md         # MCP 接入与筛选约定
     ├── contributing.md         # 新增资料、来源和模块的操作规范
+    ├── releases.md             # 项目版本、Release 正文与发布验证指南
     ├── deployment.md           # Docker 启动、更新和部署约定
     └── esp32/
         ├── index.md
@@ -150,7 +166,7 @@ npm run new:module -- --id sample-chip --title "示例芯片" --description "待
 
 | 字段 | 说明 |
 | --- | --- |
-| `type` | 模块资料使用 `knowledge`，站点说明使用 `doc` |
+| `type` | 模块资料使用 `knowledge`，站点说明使用 `doc`；远端发布记录使用 Blume 内置 `changelog` |
 | `module` / `chip` / `framework` | 所属模块、适用芯片与 SDK/框架 |
 | `sdkVersion` | 资料基线；跨版本为 `mixed`，未知为 `unconfirmed` |
 | `kind` | 概览、地图、指南、板卡、排错、示例索引或规范 |
@@ -158,7 +174,7 @@ npm run new:module -- --id sample-chip --title "示例芯片" --description "待
 | `sources` | 本模块来源清单中的 ID 数组 |
 | `reviewStatus` | `needs-review` 或 `source-checked` |
 
-`source-checked` 只表示静态来源核对。编译、烧录、硬件验证和未确认事项必须在正文分别记录。不能把示例参数或官方 BOX 硬件配置泛化成当前第三方板事实。
+表中的技术字段用于模块知识资料，Release 不填写这些 facets，也不伪造 `sources` 登记。`source-checked` 只表示静态来源核对。编译、烧录、硬件验证和未确认事项必须在正文分别记录。不能把示例参数或官方 BOX 硬件配置泛化成当前第三方板事实。
 
 详细字段、来源契约和更新流程见 [docs/contributing.md](docs/contributing.md)。
 
@@ -210,6 +226,6 @@ ESP32 来源提交：
 2. 确定官方资料导入范围，保留版本、授权、图片与链接，逐项处理 RST 转换。
 3. 按需求添加其他芯片模块，沿用来源、元数据和校验约定。
 4. 根据实际部署环境配置域名、反向代理和访问控制，沿用官方 Node 镜像与项目挂载方式。
-5. 再讨论 Git 远端与协作流程、资料更新策略，以及确有需要时的检索扩展。
+5. 沿用现有 Git 远端与 Release 流程维护资料更新记录，按需求完善协作与检索能力。
 
 部署时可通过 `DOCS_SITE_URL` 设置站点的绝对 URL；修改后重新构建。当前本地阶段无需配置域名或模型 API Key。

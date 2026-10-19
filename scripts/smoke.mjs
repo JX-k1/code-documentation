@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import matter from "gray-matter";
 import { loadModules } from "../lib/modules.mjs";
 
 const base = (process.env.DOCS_BASE_URL || "http://localhost:4321").replace(/\/$/, "");
@@ -32,12 +33,16 @@ async function tool(name, args) {
 async function get(path, expected) {
   const response = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(30_000) });
   assert.ok(response.ok, `${path}: HTTP ${response.status}`);
-  assert.match(await response.text(), expected, path);
+  const text = await response.text();
+  assert.match(text, expected, path);
+  return text;
 }
 
 try {
   await get("/", /SmartPi Code Documentation/);
   await get("/agent-access.md", /search_docs/);
+  const changelogHtml = await get("/changelog", /更新日志/);
+  const changelogMarkdown = await get("/changelog.md", /更新日志/);
   // Blume emits LLM index files during build; its dev server exposes pages and MCP.
   if (!development) {
     await get("/llms.txt", /esp32/);
@@ -71,7 +76,52 @@ try {
   assert.match(markdown, /GPIO48/);
   assert.match(markdown, /local-note/);
   assert.match(await tool("get_navigation", {}), /esp32/);
-  console.log(`Smoke passed: pages, Markdown, ${development ? "dev mode (LLM index files require build)" : "LLM index files"}, 4 MCP tools, module/framework/version/chip filters, Chinese search (${base}).`);
+
+  const releases = JSON.parse(await tool("list_pages", { contentTypes: ["changelog"] }));
+  assert.ok(releases.length > 0, "No GitHub releases imported; inspect API warnings and cached source data");
+  assert.ok(releases.every((page) => page.contentType === "changelog" && page.route.startsWith("/changelog/")), "Release content type or route leaked");
+  assert.ok(releases.every((page) => !page.facets?.module && !page.facets?.reviewStatus), "Release records must not claim chip review facets");
+  // GitHub release lastModified is its publication date; list_pages itself sorts by route.
+  assert.ok(releases.every((page) => Number.isFinite(Date.parse(page.lastModified))), "Release publication date missing");
+  releases.sort((a, b) => Date.parse(b.lastModified) - Date.parse(a.lastModified));
+  const expectedVersion = process.env.DOCS_EXPECT_RELEASE?.replace(/^[vV]/, "");
+  let release;
+  let releaseMarkdown;
+  for (const page of releases) {
+    const markdown = await tool("get_page", { route: page.route });
+    if (!expectedVersion || matter(markdown).data.changelog?.version === expectedVersion) {
+      release = page;
+      releaseMarkdown = markdown;
+      break;
+    }
+  }
+  assert.ok(release, `Expected release ${process.env.DOCS_EXPECT_RELEASE} was not imported; cached data may be stale`);
+  assert.ok(changelogHtml.includes(release.route), "Timeline HTML is missing release link");
+  assert.ok(changelogMarkdown.includes(release.route), "Timeline Markdown is missing release link");
+  assert.ok((await tool("get_page", { route: "/changelog" })).includes(release.route), "MCP timeline is missing release link");
+  const metadata = matter(releaseMarkdown).data;
+  assert.equal(metadata.type, "changelog");
+  assert.ok(metadata.changelog?.version, "Release tag missing from page metadata");
+  assert.equal(metadata.changelog.category, "Release", "Draft or prerelease imported");
+  assert.ok(matter(releaseMarkdown).content.trim(), "Release notes are empty");
+  const rawRelease = await get(`${release.route}.md`, /changelog/);
+  assert.equal(matter(rawRelease).data.changelog?.version, metadata.changelog.version, "HTTP and MCP release tags disagree");
+  await get(release.route, /SmartPi Code Documentation/);
+  const releaseHits = JSON.parse(await tool("search_docs", { query: `${release.title} ${metadata.changelog.version}`, contentTypes: ["changelog"], limit: 20 }));
+  assert.ok(releaseHits.some((hit) => hit.route === release.route) && releaseHits.every((hit) => hit.contentType === "changelog"), "Release search did not return the selected release");
+  assert.deepEqual(JSON.parse(await tool("list_pages", { contentTypes: ["changelog"], filters: { module: "esp32" } })), [], "Chip facets leaked into releases");
+  if (!development) {
+    assert.ok((await get("/llms.txt", /changelog/)).includes(release.route), "Release missing from LLM index");
+    assert.ok((await get("/llms-full.txt", /changelog/)).includes(release.title), "Release missing from full LLM document");
+  }
+  if (!development && process.env.DOCS_SITE_URL) {
+    const rss = await get("/changelog/rss.xml", /<rss[\s>]/);
+    // Blume's default feed retains the newest 50 releases; an explicitly selected old tag may be outside it.
+    const rssRelease = releases.indexOf(release) < 50 ? release : releases[0];
+    const releaseUrl = `${process.env.DOCS_SITE_URL.replace(/\/$/, "")}${rssRelease.route}`;
+    assert.ok(rss.includes(releaseUrl), "RSS is missing recent release link for configured site URL");
+  }
+  console.log(`Smoke passed: pages, Markdown, ${development ? "dev mode (LLM index files require build)" : "LLM index files"}, 4 MCP tools, module/framework/version/chip filters, Chinese search, GitHub release timeline and entries${process.env.DOCS_SITE_URL && !development ? ", RSS" : ""} (${base}).`);
 } catch (error) {
   console.error(error.stack || error.message);
   process.exitCode = 1;

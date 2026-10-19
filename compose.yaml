@@ -31,6 +31,7 @@ services:
       XDG_CONFIG_HOME: /tmp/config
       XDG_CACHE_HOME: /tmp/cache
       DOCS_SITE_URL: ${DOCS_SITE_URL:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
     depends_on:
       volume-init:
         condition: service_completed_successfully

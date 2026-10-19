@@ -238,14 +238,14 @@ test('generator rejects reserved and occupied routes before writing files', (t) 
   writeFileSync(join(root, 'docs/getting-started.md'), 'existing guide');
   writeFileSync(join(root, 'docs/agent-access.mdx'), 'existing MDX');
   const before = snapshot(root);
-  for (const id of ['index', 'mcp', 'getting-started', 'agent-access']) {
+  for (const id of ['index', 'mcp', 'changelog', 'getting-started', 'agent-access']) {
     assert.throws(() => createModule({ root, id, title: id }), /保留路由|路由已被页面占用/);
     assert.deepEqual(snapshot(root), before);
   }
 });
 
 test('manual registrations cannot bypass module root route collision checks', (t) => {
-  for (const id of ['index', 'mcp', 'getting-started']) {
+  for (const id of ['index', 'mcp', 'changelog', 'getting-started']) {
     const root = temporaryRoot(t);
     mkdirSync(join(root, 'docs'));
     writeFileSync(join(root, 'docs/getting-started.md'), 'existing guide');

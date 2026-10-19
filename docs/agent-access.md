@@ -31,7 +31,7 @@ kind: guide
 | `get_page` | 按路由读取包含 frontmatter 的完整 Markdown |
 | `get_navigation` | 读取站点导航树 |
 
-先调用 `list_pages`，再选择已出现的 facet 值。知识类页面使用 `contentTypes: ["knowledge"]`；全站指南使用 `doc`。
+先调用 `list_pages`，再选择已出现的 facet 值。知识类页面使用 `contentTypes: ["knowledge"]`；全站指南使用 `doc`；项目发布记录使用 `changelog`。
 
 ```json
 {
@@ -67,6 +67,26 @@ kind: guide
 - Blume 的工具参数 `version` 指站点归档版本。SDK 基线使用 `filters.sdkVersion`。
 
 读完文档后，使用现有代码检索工具在 `reference-code` 核对 API 签名、实现和依赖，再应用到当前工程。`sources` 是来源 ID 数组，完整信息在模块版本页和仓库的 `sources/<module>.json` 中。工具返回的 facets 用来定位适用范围；`get_page` 返回完整来源字段和正文。
+
+## 查询项目更新
+
+[更新日志](/changelog) 在构建时从本项目的 GitHub Releases 导入正式发布记录。先发现实际条目路由：
+
+```json
+{ "contentTypes": ["changelog"] }
+```
+
+需要搜索发布说明时，调用 `search_docs`：
+
+```json
+{ "query": "初始", "contentTypes": ["changelog"], "limit": 5 }
+```
+
+再用 `get_page` 读取返回的路由，例如 `/changelog/v0-1-0`。`get_page` 也可直接读取 `/changelog` 的时间线索引；对应 Markdown 为 `/changelog.md`。GitHub 上新发布的内容需要站点重新构建后才会出现，缓存回退时可能仍为上次成功获取的记录。
+
+发布条目的 `changelog.version` 是归一化后的项目发布版本，例如 GitHub 标签 `v0.1.0` 对应 `0.1.0`；它和 `filters.sdkVersion` 的 SDK 基线、工具参数 `version` 的站点归档分别使用。发布记录没有芯片资料的 `module`、`chip` 或 `reviewStatus` facets；带这些过滤条件查询发布记录会得到空结果。先以 `contentTypes` 定位记录，再读正文中的适用范围和验证情况。
+
+发布记录用于了解变化，当前技术结论继续核对 `knowledge` 页面的来源和版本。发布流程见 [版本发布](/releases)。
 
 ## 验证运行服务
 
