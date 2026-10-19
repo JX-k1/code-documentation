@@ -1,0 +1,71 @@
+name: smartpi-code-documentation
+
+services:
+  volume-init:
+    image: &node-image node:latest
+    user: "0:0"
+    command:
+      - sh
+      - -ec
+      - |
+        mkdir -p /workspace/node_modules /workspace/.blume /workspace/dist
+        chown --reference=/workspace /workspace/node_modules /workspace/.blume /workspace/dist
+        chown node:node /app/node_modules /app/.blume /app/dist /home/node/.npm
+    volumes:
+      - .:/workspace
+      - dependencies:/app/node_modules
+      - generated:/app/.blume
+      - output:/app/dist
+      - npm-cache:/home/node/.npm
+    restart: "no"
+
+  docs:
+    image: *node-image
+    user: node
+    working_dir: /app
+    command: ["sh", "scripts/docker-start.sh"]
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "4321"
+      XDG_CONFIG_HOME: /tmp/config
+      XDG_CACHE_HOME: /tmp/cache
+      DOCS_SITE_URL: ${DOCS_SITE_URL:-}
+    depends_on:
+      volume-init:
+        condition: service_completed_successfully
+    volumes:
+      - .:/app:ro
+      - dependencies:/app/node_modules
+      - generated:/app/.blume
+      - output:/app/dist
+      - npm-cache:/home/node/.npm
+    ports:
+      - "${DOCS_BIND_HOST:-127.0.0.1}:${DOCS_PORT:-4322}:4321"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=256m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - --input-type=module
+        - -e
+        - "const response = await fetch('http://127.0.0.1:' + process.env.PORT + '/', { signal: AbortSignal.timeout(3000) }); process.exit(response.ok ? 0 : 1)"
+      interval: 30s
+      timeout: 5s
+      start_period: 5m
+      start_interval: 5s
+      retries: 3
+
+volumes:
+  dependencies:
+  generated:
+  output:
+  npm-cache:

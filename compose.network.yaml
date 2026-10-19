@@ -1,0 +1,7 @@
+# Optional override for hosts whose automatic Docker address pools are exhausted.
+# Select an unused subnet and activate this file through COMPOSE_FILE or -f.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${DOCS_NETWORK_SUBNET:?Set DOCS_NETWORK_SUBNET to an unused subnet}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "esp32",
+  "title": "ESP32",
+  "description": "ESP-IDF、外设组件、ESP-BOX 与第三方 ESP32-S3 板卡资料。",
+  "sidebar": [
+    "/esp32/versions",
+    {
+      "label": "官方资料地图",
+      "items": [
+        "/esp32/official/esp-idf",
+        "/esp32/official/esp-iot-solution",
+        "/esp32/official/esp-box"
+      ]
+    },
+    {
+      "label": "开发指南",
+      "items": [
+        "/esp32/guides/development-workflow",
+        "/esp32/guides/coding-style"
+      ]
+    },
+    "/esp32/boards/third-party-esp32-s3",
+    "/esp32/examples",
+    "/esp32/troubleshooting"
+  ]
+}

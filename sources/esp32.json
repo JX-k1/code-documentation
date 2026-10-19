@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "module": "esp32",
+  "sources": [
+    {
+      "id": "esp-idf",
+      "kind": "git",
+      "repository": "https://github.com/espressif/esp-idf",
+      "localPath": "code-examples-esp32/esp-idf",
+      "ref": "735507283d5b2f9fb363a1901172dbd9e847945d",
+      "version": "v5.5.4",
+      "paths": [
+        "docs/en/api-reference/peripherals/i2c.rst",
+        "docs/en/contribute/style-guide.rst",
+        "examples/get-started/blink",
+        "examples/peripherals/uart/uart_events",
+        "examples/peripherals/gpio/generic_gpio",
+        "examples/peripherals/i2c/i2c_basic"
+      ]
+    },
+    {
+      "id": "esp-iot-solution",
+      "kind": "git",
+      "repository": "https://github.com/espressif/esp-iot-solution",
+      "localPath": "code-examples-esp32/esp-iot-solution",
+      "ref": "f9b13846558db1e793f548ebce741eae76b53665",
+      "paths": [
+        "components/button",
+        "components/i2c_bus",
+        "examples/get-started/button_power_save"
+      ]
+    },
+    {
+      "id": "esp-box",
+      "kind": "git",
+      "repository": "https://github.com/espressif/esp-box",
+      "localPath": "code-examples-esp32/esp-box",
+      "ref": "aae1b7a6d193d968cf53e42f291a60c4ca1c622c",
+      "paths": [
+        "components/bsp",
+        "examples/factory_demo",
+        "examples/chatgpt_demo",
+        "examples/lv_demos"
+      ]
+    },
+    {
+      "id": "board-info",
+      "kind": "local",
+      "localPath": "code-examples-esp32/board-info/ESP32-S3_3rd-party_Board_Doc.md",
+      "sha256": "1e942cc920964579c60103a927b34d4ca20f1403586747a1357a1a578e7d5c0f",
+      "note": "未提交的本地接入记录；第三方板卡说明，不属于官方产品规格。"
+    }
+  ]
+}

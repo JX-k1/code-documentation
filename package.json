@@ -1,0 +1,28 @@
+{
+  "name": "smartpi-code-documentation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "面向开发 Agent 的多芯片文档知识库",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "blume dev",
+    "build": "blume build",
+    "preview": "blume preview",
+    "start": "node dist/server/entry.mjs",
+    "doctor": "blume doctor",
+    "check": "blume validate --strict && npm run check:sources",
+    "check:sources": "node scripts/check-sources.mjs",
+    "check:local": "node scripts/check-sources.mjs --local",
+    "new:module": "node scripts/new-module.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "blume": "2.2.4",
+    "gray-matter": "4.0.3",
+    "zod": "4.6.2"
+  }
+}

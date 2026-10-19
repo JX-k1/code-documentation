@@ -1,0 +1,10 @@
+node_modules/
+.blume/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.pi-loop.json
+.pi-loop.json.lock
