@@ -12,8 +12,6 @@ sources: [esp-idf, board-info]
 reviewStatus: source-checked
 ---
 
-# ESP-IDF 开发与核验流程
-
 本页是自行整理的应用开发流程，API 基线为 ESP-IDF `v5.5.4`，完整提交 `735507283d5b2f9fb363a1901172dbd9e847945d`。所有本地源码路径以 `code-examples-esp32/` 根为基准。以下命令供使用者在自己的工程中执行，本轮未运行固件构建或烧录。
 
 ## 1. 确定工程、目标与硬件输入

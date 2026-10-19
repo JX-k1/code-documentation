@@ -12,8 +12,6 @@ sources: [esp-idf, esp-iot-solution, esp-box, board-info]
 reviewStatus: source-checked
 ---
 
-# ESP32 版本基线与核验范围
-
 本页为自行整理的静态核验记录。复现任何结论时，先区分“参考源码版本”“实际构建环境”“硬件版本”；这三者需要分别取证。所有本地路径以 `code-examples-esp32/` 根为基准。
 
 ## 固定快照

@@ -12,8 +12,6 @@ sources: [esp-idf]
 reviewStatus: source-checked
 ---
 
-# ESP32 应用编码规范
-
 本页为自行整理。官方格式依据是 ESP-IDF v5.5.4 提交 `735507283d5b2f9fb363a1901172dbd9e847945d` 中的 `esp-idf/docs/en/contribute/style-guide.rst`（[固定原文][style]）；下列本地路径均以 `code-examples-esp32/` 根为基准。应用审查建议单独标出，避免当成官方原文翻译。
 
 ## 官方格式约定摘要

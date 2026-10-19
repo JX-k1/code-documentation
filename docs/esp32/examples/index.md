@@ -12,8 +12,6 @@ sources: [esp-idf, esp-iot-solution, esp-box, board-info]
 reviewStatus: source-checked
 ---
 
-# ESP32 源码与示例索引
-
 本页为自行整理的源码阅读路线，不是已验证可直接烧录到当前板的工程集合。所有路径均相对 `code-examples-esp32/` 根；固定原文链接分别采用：
 
 - ESP-IDF `735507283d5b2f9fb363a1901172dbd9e847945d`，tag v5.5.4。

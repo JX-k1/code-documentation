@@ -12,8 +12,6 @@ sources: [esp-iot-solution, esp-idf]
 reviewStatus: source-checked
 ---
 
-# ESP IoT Solution 官方资料地图
-
 本页为自行整理的组件地图。IoT Solution 固定提交为 `f9b13846558db1e793f548ebce741eae76b53665`；涉及 IDF 参数单位时对照 `v5.5.4` 提交 `735507283d5b2f9fb363a1901172dbd9e847945d`。本地路径均以 `code-examples-esp32/` 根为基准。
 
 ## 常用组件入口

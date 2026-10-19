@@ -8,7 +8,7 @@ kind: guide
 
 ## 发布记录从哪里来
 
-[更新日志](/changelog)在构建时读取 [JX-t11/code-documentation Releases](https://github.com/JX-t11/code-documentation/releases)，只收录正式发布，默认最多 100 条。初始发布为 [v0.1.0](https://github.com/JX-t11/code-documentation/releases/tag/v0.1.0)。顶部“文档 / 更新日志”分别进入当前知识库和发布记录，本页负责说明维护流程。
+[更新日志](/changelog)在构建时读取 [JX-t11/code-documentation Releases](https://github.com/JX-t11/code-documentation/releases)，只收录正式发布，默认最多 100 条。初始发布为 [v0.1.0](https://github.com/JX-t11/code-documentation/releases/tag/v0.1.0)。顶部英文导航 `Guides / ESP32 / Changelog` 分别进入通用指南、芯片资料和发布记录，本页负责说明维护流程。
 
 站点使用 Blume `2.2.4` 原生 `githubReleases()`，同时保留本地 `docs/` 内容源。Release 是发布说明的唯一来源，不在 `docs/changelog/` 重复保存正文，也不把 Blume 上游的发布当作本项目发布。
 

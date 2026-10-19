@@ -1,0 +1,74 @@
+---
+import type { ComponentProps } from "astro/types";
+import { getCollection } from "astro:content";
+import data from "blume:data";
+import type { NavNode } from "blume";
+import RootLayout from "blume/components/layout/RootLayout.astro";
+import {
+  compareChangelogDates,
+  parseChangelogDate,
+} from "blume/core/changelog-list.ts";
+
+type Props = ComponentProps<typeof RootLayout>;
+
+const changelogPath = "/changelog";
+const isChangelog = Astro.props.page.route === changelogPath
+  || Astro.props.page.route.startsWith(`${changelogPath}/`);
+let navigation = Astro.props.navigation;
+
+// An explicit sidebar replaces Blume's generated tree. Add the releases that
+// Blume already loaded so its native sidebar and pagination can scope this tab.
+if (isChangelog) {
+  const locale = data.config.i18n?.defaultLocale ?? null;
+  const routes = data.routes.filter((route) =>
+    route.version === ""
+    && !route.fallback
+    && (locale === null || route.locale === locale)
+    && route.path.startsWith(`${changelogPath}/`)
+  );
+  const entryKey = (collection: string, id: string) => `${collection}:${id}`;
+  const routeByEntry = new Map(routes.map((route) => [
+    entryKey(route.collection, route.entryId), route,
+  ]));
+  const entries = [
+    ...(await getCollection("docs")),
+    ...(routes.some((route) => route.collection === "staged")
+      ? await getCollection("staged" as "docs") : []),
+  ];
+  const releases = entries
+    .filter((entry) => entry.data.type === "changelog"
+      && !entry.data.draft
+      && !entry.data.sidebar?.hidden
+      && routeByEntry.has(entryKey(entry.collection, entry.id)))
+    .map((entry) => ({
+      entry,
+      route: routeByEntry.get(entryKey(entry.collection, entry.id))!,
+      date: parseChangelogDate(entry.data.date ?? entry.data.changelog?.date),
+    }))
+    .toSorted((a, b) => compareChangelogDates(a.date, b.date));
+  const children: NavNode[] = releases.map(({ entry, route }) => ({
+    kind: "page",
+    label: entry.data.title,
+    route: route.path,
+    pageId: route.id,
+  }));
+  navigation = {
+    ...navigation,
+    sidebar: [...navigation.sidebar, {
+      kind: "group",
+      label: "Changelog",
+      path: changelogPath,
+      display: "flat",
+      children,
+    }],
+  };
+}
+---
+
+<RootLayout
+  {...Astro.props}
+  navigation={navigation}
+  navFragmentBase={isChangelog ? undefined : Astro.props.navFragmentBase}
+>
+  <slot />
+</RootLayout>

@@ -12,8 +12,6 @@ sources: [esp-box, esp-idf, esp-iot-solution]
 reviewStatus: source-checked
 ---
 
-# ESP-BOX 官方资料地图
-
 本页为自行整理的官方产品资料地图，ESP-BOX 固定提交为 `aae1b7a6d193d968cf53e42f291a60c4ca1c622c`。BOX、BOX-Lite、BOX-3 是具体硬件产品；其中的屏幕、音频器件与 GPIO 分配不能视为任意第三方 ESP32-S3 板的配置。本地路径均以 `code-examples-esp32/` 根为基准。
 
 ## 文档与源码入口

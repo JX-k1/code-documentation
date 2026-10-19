@@ -53,11 +53,11 @@ export function createModule({ root = process.cwd(), id, title, description } = 
       sources: [{ id: `${id}-pending`, kind: 'pending', note: '补充真实来源、版本与路径后替换此条目。' }],
     })],
     [join('docs', id, 'index.md'), frontmatter(id, title, description, 'overview')
-      + `# ${title}\n\n${notice}## 待补充\n\n补充模块范围、真实资料入口、适用硬件与版本约束，并明确尚未确认的事实。\n\n${links}`],
+      + `${notice}## 待补充\n\n补充模块范围、真实资料入口、适用硬件与版本约束，并明确尚未确认的事实。\n\n${links}`],
     [join('docs', id, 'versions.md'), frontmatter(id, `${title}：版本与来源`, description, 'source-map')
-      + `# 版本与来源地图（待补充）\n\n${notice}## 待核实的来源与版本\n\n记录官方仓库或文档地址、提交或发布版本、本地资料路径，以及各来源适用的芯片与板卡；当前均未确认。\n\n${links}`],
+      + `${notice}## 待核实的来源与版本\n\n记录官方仓库或文档地址、提交或发布版本、本地资料路径，以及各来源适用的芯片与板卡；当前均未确认。\n\n${links}`],
     [join('docs', id, 'guides', 'getting-started.md'), frontmatter(id, `${title}：入门指南`, description, 'guide')
-      + `# 入门指南（待补充）\n\n${notice}## 待核实的环境与步骤\n\n确认真实来源、硬件型号、供电与引脚要求、SDK/框架版本及工具链后，再补充安装、构建、烧录和验证步骤。当前不提供未经核实的命令或硬件参数。\n\n${links}`],
+      + `${notice}## 待核实的环境与步骤\n\n确认真实来源、硬件型号、供电与引脚要求、SDK/框架版本及工具链后，再补充安装、构建、烧录和验证步骤。当前不提供未经核实的命令或硬件参数。\n\n${links}`],
   ]);
   // Check every file and ancestor before creating even the first directory.
   for (const relative of files.keys()) {

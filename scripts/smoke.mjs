@@ -41,8 +41,8 @@ async function get(path, expected) {
 try {
   await get("/", /SmartPi Code Documentation/);
   await get("/agent-access.md", /search_docs/);
-  const changelogHtml = await get("/changelog", /更新日志/);
-  const changelogMarkdown = await get("/changelog.md", /更新日志/);
+  const changelogHtml = await get("/changelog", /Changelog/);
+  const changelogMarkdown = await get("/changelog.md", /Changelog/);
   // Blume emits LLM index files during build; its dev server exposes pages and MCP.
   if (!development) {
     await get("/llms.txt", /esp32/);
@@ -106,7 +106,10 @@ try {
   assert.ok(matter(releaseMarkdown).content.trim(), "Release notes are empty");
   const rawRelease = await get(`${release.route}.md`, /changelog/);
   assert.equal(matter(rawRelease).data.changelog?.version, metadata.changelog.version, "HTTP and MCP release tags disagree");
-  await get(release.route, /SmartPi Code Documentation/);
+  const releaseHtml = await get(release.route, /SmartPi Code Documentation/);
+  const releaseSidebar = releaseHtml.match(/<aside\b(?=[^>]*\bdata-blume-nav-drawer\b)[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? "";
+  assert.ok(releaseSidebar.includes(`href="${release.route}"`), "Release sidebar is missing its version entry");
+  assert.ok(!releaseSidebar.includes('href="/getting-started"') && !releaseSidebar.includes('href="/esp32/versions"'), "Release sidebar fell back to the documentation tree");
   const releaseHits = JSON.parse(await tool("search_docs", { query: `${release.title} ${metadata.changelog.version}`, contentTypes: ["changelog"], limit: 20 }));
   assert.ok(releaseHits.some((hit) => hit.route === release.route) && releaseHits.every((hit) => hit.contentType === "changelog"), "Release search did not return the selected release");
   assert.deepEqual(JSON.parse(await tool("list_pages", { contentTypes: ["changelog"], filters: { module: "esp32" } })), [], "Chip facets leaked into releases");

@@ -57,7 +57,7 @@
 1. **确定问题和范围**：明确读者要解决的问题、模块、芯片或系列、SDK、版本、板卡和前提条件；先读模块版本页及相关旧文档。
 2. **查真实依据**：从已登记来源核对原文、源码、头文件或工程清单；新增来源先登记到 `sources/<module>.json`。不要凭记忆补齐 API、引脚、参数单位或兼容性结论。
 3. **复制模板并填写元数据**：从 `templates/knowledge.md` 建页，删除占位内容。初始 `reviewStatus` 为 `needs-review`，完成来源核对后再调整。
-4. **写清方法与边界**：说明用途、适用条件、步骤或结论、关联源码、来源和实际验证结果。只提供示意片段时说明缺失的初始化、依赖及配置，不能称为完整可运行工程。
+4. **写清方法与边界**：页面标题由 frontmatter 的 `title` 自动显示，正文从导语或 `##` 小节开始，不再添加重复的 `#` 一级标题。说明用途、适用条件、步骤或结论、关联源码、来源和实际验证结果。只提供示意片段时说明缺失的初始化、依赖及配置，不能称为完整可运行工程。
 5. **建立发现入口**：把页面路由加入 `modules/<module>.json` 的合适侧栏分组，并从相关索引页链接。跨模块链接可以出现在正文；模块侧栏路由必须属于本模块。
 6. **按第 10 节验证**：修复本次引入的问题，交付时说明新增或更新的页面、来源与版本、完成的检查和未确认事项。
 
@@ -157,7 +157,7 @@ kind: guide
 在项目根目录使用现有脚手架，`sample-chip` 仅为示例，不能为演示而把占位模块加入实际项目：
 
 ```bash
-npm run new:module -- --id sample-chip --title "示例芯片" --description "资料范围"
+npm run new:module -- --id sample-chip --title "Sample Chip" --description "资料范围"
 ```
 
 脚手架生成五个文件：模块注册、来源清单、概览、版本页和入门指南。模块 ID 使用小写字母、数字和连字符，以字母开头，不含连续或末尾连字符；不能占用保留 ID `index`、`mcp`、`changelog` 或已有公共页面路由；`docs/releases.md` 同样会阻止 `releases` 作为模块名，不能覆盖已有目标。
@@ -190,7 +190,8 @@ Git 远端 `origin` 为 `https://github.com/JX-t11/code-documentation.git`。初
 - 项目版本按 `vX.Y.Z` 递增：兼容的勘误、链接或小修订递增 patch；新增资料集合、模块或兼容能力递增 minor；不兼容路由、元数据或接口调整递增 major。`0.x` 阶段的不兼容变更至少递增 minor 并明确迁移影响；版本由本项目变化决定，不跟随 ESP-IDF 等 SDK 或 Blume 版本。
 - 发布正文以真实版本、基线提交和变更范围开头，列出新增 / 修复、受影响模块与 SDK 基线、实际执行的验证、未验证项目、风险及升级方法。使用 `/releases` 的模板；不把计划、静态来源审核、健康检查写成固件实测或完整发布验收。
 - 顺序是先整理当前文档与来源、核对差异并完成 check / 测试 / build，准备和审阅正文；获得发布授权后再核对提交和远端、创建并推送新 tag、用既有 tag 创建正式 Release；最后重新构建站点并核对实际发布内容。示例命令见 `docs/releases.md`，多行正文使用 `--notes-file`，先查本机 `gh` 帮助，不假定支持 `--verify-tag`。
-- 当前保留 `filesystem({ root: "docs" })`，并使用 `githubReleases({ prefix: "changelog", owner: "JX-t11", repo: "code-documentation", drafts: false, prereleases: false })`。它默认最多读取 100 条本项目 Releases，不追踪 Blume 上游；Blume 仍固定 `2.2.4`。`/changelog` 为生成页，标题“更新日志”，顶部 tab 为“文档 / 更新日志”，公共侧栏提供 `/releases` 维护指南。
+- 当前保留 `filesystem({ root: "docs" })`，并使用 `githubReleases({ prefix: "changelog", owner: "JX-t11", repo: "code-documentation", drafts: false, prereleases: false })`。它默认最多读取 100 条本项目 Releases，不追踪 Blume 上游；Blume 仍固定 `2.2.4`。`/changelog` 为生成页，标题 `Changelog`。顶部导航使用英文 `Guides / ESP32 / Changelog`：通用指南、各芯片模块与发布记录各自显示对应侧栏；芯片 tab 从 `modules/*.json` 自动生成，模块标题使用芯片英文名称。`Guides` 侧栏提供 `/releases` 维护指南。
+- `components.ts` 注册 `components/NavigationLayout.astro`，在更新日志页面把已加载的发布条目补入渲染导航，继续使用 Blume 原生布局和版本分页。显式 `navigation.sidebar` 不会自动发现远程条目；不要手写发布路由，也不要移除包装层后让详情页回退到整站目录。包装层对更新日志禁用预生成导航片段，避免片段中的分组编号与补入条目后的树不一致；其余页面沿用原生导航片段。
 - Release API 在构建时读取，运行中的新 Release 需重建。Compose 按第 11 节先 `restart docs` 再 `up -d --wait --wait-timeout 600`，可选 `GITHUB_TOKEN` 提高公开 API 限额；不把令牌写入正文或配置代码。环境变量变化需要重新创建容器。
 - 独立 `blume build` 在 API 失败时可能告警后继续，回退 `.blume/cache/` 旧快照；首次无缓存也可能以空 changelog 构建成功。当前 `scripts/docker-start.sh` 先执行 `npm run check`，其中 `blume validate --strict` 会把 source 离线 / 不可用告警（`SOURCE_OFFLINE` / `SOURCE_UNAVAILABLE`）视为失败，因此当前 Docker 启动即使有缓存也会停止，不能把缓存当作重启成功的保证；保留严格策略，不通过修改启动脚本绕过。必须对照 GitHub 的真实 tag、标题、日期和正文检查 `/changelog`、条目页、Markdown 与 MCP；smoke 使用 `DOCS_EXPECT_RELEASE=v0.1.0`（新发布换实际 tag）归一化核对版本，不能只看健康状态。
 - `DOCS_SITE_URL` 为实际访问的绝对 URL 并重新构建后，提供 `/changelog/rss.xml`。本地验证可以使用 `http://localhost:4322`，公开部署使用正式地址；未配置时不生成 RSS，不设置虚构域名。验证时区分本地地址与公开部署。

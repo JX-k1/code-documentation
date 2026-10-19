@@ -12,8 +12,6 @@ sources: [esp-idf]
 reviewStatus: source-checked
 ---
 
-# ESP-IDF 官方资料地图
-
 本页是自行整理的官方资料索引。核验基线为 ESP-IDF `v5.5.4`，完整提交 `735507283d5b2f9fb363a1901172dbd9e847945d`。下列本地路径均相对 `code-examples-esp32/` 根；原文链接固定到此提交。
 
 ## 先文档，再头文件和示例

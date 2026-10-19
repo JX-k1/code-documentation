@@ -12,8 +12,6 @@ sources: [esp-idf, esp-iot-solution, esp-box, board-info]
 reviewStatus: source-checked
 ---
 
-# ESP32 中文知识库
-
 这里是自行整理的中文导航与开发笔记。首批覆盖 ESP-IDF 基础开发、IoT 组件、ESP-BOX 资料检索，以及当前第三方 ESP32-S3 板的已知接入信息。官方资料保留在原仓库；本轮提供固定版本的文档地图、源码和示例入口，不是官方文档全文镜像。
 
 ## 从任务进入

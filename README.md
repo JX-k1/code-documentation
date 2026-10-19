@@ -101,7 +101,7 @@ docker compose down
 
 Git 远端 `origin` 为 [JX-t11/code-documentation](https://github.com/JX-t11/code-documentation)，fetch / push URL 均为 `https://github.com/JX-t11/code-documentation.git`。初始发布 `v0.1.0` 的 tag 对应提交 `45d9e37877e476bf3efc6051abfc35f4a835660f`。后续提交、推送和发布按维护者授权范围执行，普通资料修改不会自动创建新 tag 或 Release，也不会改写已有发布。
 
-站点顶部“文档 / 更新日志”分别进入当前知识库与 `/changelog`。更新日志标题为“更新日志”，由 Blume 原生 `githubReleases({ prefix: "changelog", owner: "JX-t11", repo: "code-documentation" })` 读取**本项目**的 GitHub Releases，默认仅收录正式发布（排除 draft / prerelease），最多读取 100 条，filesystem `docs/` 文档源继续保留。公共侧栏的 `/releases` 是[发布维护指南](docs/releases.md)，不是另一份发布记录；不在 `docs/changelog/` 手工复制 Release，也不跟踪 Blume 上游发布。
+站点顶部使用英文导航：`Guides` 进入通用使用与维护指南，`ESP32` 进入芯片资料，`Changelog` 进入 `/changelog`；左侧目录随栏目切换。芯片栏目由 `modules/*.json` 自动生成，新增模块时沿用同一结构。列表页标题为 `Changelog`，由 Blume 原生 `githubReleases({ prefix: "changelog", owner: "JX-t11", repo: "code-documentation" })` 读取**本项目**的 GitHub Releases，默认仅收录正式发布（排除 draft / prerelease），最多读取 100 条，filesystem `docs/` 文档源继续保留。`Guides` 侧栏的 `/releases` 是[发布维护指南](docs/releases.md)，不是另一份发布记录；不在 `docs/changelog/` 手工复制 Release，也不跟踪 Blume 上游发布。
 
 Release 自动映射为内置 `type: changelog`；例如 tag `v0.1.0` 归一化为 `changelog.version: "0.1.0"`，条目路由为 `/changelog/v0-1-0`。发布记录不附加 `module`、`chip`、`sdkVersion`、`reviewStatus` 等知识资料 facets。发布版本标记项目变化，SDK 基线继续读当前 `knowledge` 页面、来源与验证记录；当前没有启用 Blume `versions`，发布不需要复制整站。
 
@@ -157,7 +157,7 @@ code-documentation/
 新增芯片使用脚手架，以下仅为命令示例，仓库尚未添加该示例模块：
 
 ```bash
-npm run new:module -- --id sample-chip --title "示例芯片" --description "待补充的开发资料"
+npm run new:module -- --id sample-chip --title "Sample Chip" --description "待补充的开发资料"
 ```
 
 生成五个文件：模块注册、来源清单、概览页、版本页和入门指南。目标已存在、模块名占用保留路由或与已有页面冲突时拒绝生成。新来源为 `pending`，页面为 `needs-review`；补充真实依据并核对后再更新审核状态。注册清单加载后会进入侧栏；新增或修改模块清单后重启开发服务，发布前重新构建。知识库首页入口仍需按实际内容维护。

@@ -12,8 +12,6 @@ sources: [board-info, esp-idf]
 reviewStatus: source-checked
 ---
 
-# 第三方 ESP32-S3 板接入记录
-
 本页依据未跟踪的本地文件 `board-info/ESP32-S3_3rd-party_Board_Doc.md` 自行整理，不是官方板卡资料或硬件实测报告。所有本地路径均以 `code-examples-esp32/` 根为基准。IDF 对照基线为 v5.5.4，完整提交 `735507283d5b2f9fb363a1901172dbd9e847945d`；该基线不表示当前板已编译或运行通过。
 
 ## 目前只有两项接入记录

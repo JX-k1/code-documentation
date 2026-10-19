@@ -4,6 +4,8 @@ import { filesystem, githubReleases } from "blume/sources";
 import { contentTypes } from "./lib/content-schema.mjs";
 import { loadModules, moduleSidebar } from "./lib/modules.mjs";
 
+const modules = loadModules();
+
 export default defineConfig({
   title: "SmartPi Code Documentation",
   description: "面向开发 Agent 的芯片、SDK、板卡资料与代码示例索引。",
@@ -21,7 +23,7 @@ export default defineConfig({
     ],
   },
   changelog: {
-    title: "更新日志",
+    title: "Changelog",
     description: "SmartPi Code Documentation 的正式发布、资料补充与框架改进，按发布时间排列。",
   },
   i18n: {
@@ -31,8 +33,9 @@ export default defineConfig({
   },
   navigation: {
     tabs: [
-      { label: "文档", path: "/" },
-      { label: "更新日志", path: "/changelog" },
+      { label: "Guides", path: "/" },
+      ...modules.map(({ id, title }) => ({ label: title, path: `/${id}` })),
+      { label: "Changelog", path: "/changelog" },
     ],
     sidebar: [
       "/",
@@ -40,7 +43,7 @@ export default defineConfig({
         label: "使用知识库",
         items: ["/getting-started", "/agent-access", "/contributing", "/releases", "/deployment"],
       },
-      ...moduleSidebar(loadModules()),
+      ...moduleSidebar(modules),
     ],
   },
   search: {

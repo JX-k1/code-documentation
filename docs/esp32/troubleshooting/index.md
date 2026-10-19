@@ -12,8 +12,6 @@ sources: [esp-idf, esp-iot-solution, esp-box, board-info]
 reviewStatus: source-checked
 ---
 
-# ESP32 常见问题排查
-
 本页为自行整理的静态排查指南。没有实际故障复现或硬件测试；下列现象与检查项表示排查方向，不表示已经确认当前板存在这些故障。所有本地源码路径均相对 `code-examples-esp32/` 根。
 
 ## 先排除环境和证据不一致

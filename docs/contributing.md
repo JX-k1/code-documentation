@@ -35,6 +35,8 @@ kind: standard
 
 页面正文说明适用条件、操作方法、关联源码、来源及验证边界。新页面加入模块侧栏；索引页链接到相关内容。内部链接使用 `/esp32/...` 这样的站点路由，源码路径使用仓库标识和相对路径，外部链接优先固定到提交。
 
+页面标题由 frontmatter 的 `title` 自动显示；正文从导语或 `##` 小节开始，不再重复添加 `#` 一级标题。
+
 ## 记录来源
 
 Git 来源填写 `kind: git`、`repository`、`localPath`、40 位 `ref` 和实际引用的 `paths`，可以补充 `version` 和 `note`。本地文件使用 `kind: local`、`localPath`、`sha256` 与来源说明 `note`。
@@ -48,7 +50,7 @@ Git 来源填写 `kind: git`、`repository`、`localPath`、40 位 `ref` 和实�
 在项目根目录执行，以下 `sample-chip` 仅为示例：
 
 ```bash
-npm run new:module -- --id sample-chip --title "示例芯片" --description "待补充的开发资料"
+npm run new:module -- --id sample-chip --title "Sample Chip" --description "待补充的开发资料"
 ```
 
 会生成模块清单、来源清单，以及概览、版本页、入门指南。ID 使用小写字母、数字和连字符，以字母开头；任何目标已存在时拒绝覆盖。保留的 `index`、`mcp`、`changelog` 和与已有站点页面重名的模块会被拒绝；公共页 `/releases` 也会阻止 `releases` 作为模块名。新增或修改模块清单后重启开发服务，发布前重新构建。随后：
@@ -63,7 +65,7 @@ npm run new:module -- --id sample-chip --title "示例芯片" --description "待
 
 项目 Git 远端为 [JX-t11/code-documentation](https://github.com/JX-t11/code-documentation)。初始发布 `v0.1.0` 的 tag 对应提交 `45d9e37877e476bf3efc6051abfc35f4a835660f`。后续操作按维护者的授权范围执行，普通文档修改不自动创建新 tag 或 Release，也不改写已有发布。
 
-发布记录由 Blume 2.2.4 原生 `githubReleases()` 读取本项目 GitHub Releases（`prefix: changelog`、`owner: JX-t11`、`repo: code-documentation`），默认排除 draft / prerelease，最多读取 100 条，生成标题为“更新日志”的[更新日志](/changelog)。顶部“文档 / 更新日志”分别进入当前资料与发布记录，公共侧栏的[发布维护指南](/releases)说明维护流程。保留 filesystem `docs/` 文档源，不在 `docs/changelog/` 再写一份记录，也不把 Blume 上游发布当作本项目发布。
+发布记录由 Blume 2.2.4 原生 `githubReleases()` 读取本项目 GitHub Releases（`prefix: changelog`、`owner: JX-t11`、`repo: code-documentation`），默认排除 draft / prerelease，最多读取 100 条，生成标题为 `Changelog` 的[更新日志](/changelog)。顶部英文导航 `Guides / ESP32 / Changelog` 分别进入通用指南、芯片资料与发布记录，`Guides` 侧栏的[发布维护指南](/releases)说明维护流程。保留 filesystem `docs/` 文档源，不在 `docs/changelog/` 再写一份记录，也不把 Blume 上游发布当作本项目发布。
 
 Release 使用内置 `type: changelog`，不填写 `module`、`chip`、`framework`、`sdkVersion`、`kind`、`provenance`、`sources`、`reviewStatus` 等技术资料字段。tag `v0.1.0` 会归一化为 `changelog.version: "0.1.0"`，路由为 `/changelog/v0-1-0`，与 SDK / MCP 归档版本独立。MCP 可用 `contentTypes: ["changelog"]` 查询各 Release，`list_pages` / `search_docs` 不列出自动 `/changelog` 索引，索引用 `get_page` 读取；`llms.txt` 列出 Release 链接，`llms-full.txt` 收录去掉 frontmatter 的正文。技术结论继续读当前 `knowledge` 的 SDK 基线、来源与验证记录。`check:sources` 只扫描本地 `docs/`，远端 Release 不参与该检查，也不能替代资料来源审核或支持 `source-checked`；不要为发布记录伪造 `sources` 条目。
 

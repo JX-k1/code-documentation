@@ -1,6 +1,6 @@
 {
   "name": "smartpi-code-documentation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "面向开发 Agent 的多芯片文档知识库",
   "type": "module",
