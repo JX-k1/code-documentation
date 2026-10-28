@@ -1,0 +1,16 @@
+# AutoCode integration overlay: expose the docs service on the shared
+# `autocode-projects` docker network so dev-task containers (hermes agents)
+# can reach the documentation MCP at http://docs:4321/mcp.
+#
+# Internal-use endpoint — no auth token (2026-10-28 user decision).
+# Activate together with the base file:
+#   docker compose -f compose.yaml -f compose.autocode.yml up -d
+services:
+  docs:
+    networks:
+      - default
+      - autocode-projects
+
+networks:
+  autocode-projects:
+    external: true
