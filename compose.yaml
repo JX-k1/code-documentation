@@ -43,6 +43,7 @@ services:
       - npm-cache:/home/node/.npm
     ports:
       - "${DOCS_BIND_HOST:-127.0.0.1}:${DOCS_PORT:-4322}:4321"
+      - "${DOCS_TAILSCALE_IP:-100.114.176.121}:${DOCS_PORT:-4322}:4321"
     init: true
     restart: unless-stopped
     read_only: true
