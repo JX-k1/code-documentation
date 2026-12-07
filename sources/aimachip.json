@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "module": "aimachip",
+  "sources": [
+    {
+      "id": "cloud-agent-module-profiles",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/moduleProfiles.ts",
+      "sha256": "df104b505d24b10ab68e7533301fea388c88ebb4eafb3a5094d5fc4422e236ee",
+      "note": "平台内置的 7 个语音模组资料：定位、库 ID、内部音频链路（Codec/偏置/功放）、供电与 3V3 方向、串口与烧录口、生成时的收敛规则。"
+    },
+    {
+      "id": "cloud-agent-ci03t",
+      "kind": "local",
+      "localPath": "cloudAgent/docs/ci03t-module.md",
+      "sha256": "d650ba76342201faa8d977a87a5c8290bd357dcdd204be601256eb08eb34798f",
+      "note": "CI-03T 建库记录：规格书 V1.3 引脚表与推荐焊盘、电气参数、封装几何、试跑门禁结果。"
+    },
+    {
+      "id": "cloud-agent-ci73t",
+      "kind": "local",
+      "localPath": "cloudAgent/docs/ci73t-module.md",
+      "sha256": "403077641ba76dce17350b9f359a965de03be6171573d7a4ae2465fbc3515dc0",
+      "note": "CI-73T 建库记录：规格书 V1.1 引脚表、无 3V3 输出脚、NC 脚、原理图模板未更新的差异说明。"
+    },
+    {
+      "id": "cloud-agent-ci95c",
+      "kind": "local",
+      "localPath": "cloudAgent/docs/ci95c-module.md",
+      "sha256": "c286f7cc83b95d4efcb305cd1875073f0c22dc155916be0729354cf3ca59d4cb",
+      "note": "CI-95C 建库记录：39×29mm 接线板形态、3 个母座、8 个连接点、Ø3.5 定位孔与 UART0 5V 电平。"
+    },
+    {
+      "id": "cloud-agent-jl17t",
+      "kind": "local",
+      "localPath": "cloudAgent/docs/jl17t-module.md",
+      "sha256": "4bf3fd15de9cc8e9784996f0db9e983ee64194f8a88b190ff2435658cbe5cd39",
+      "note": "JL-17T1 建库记录：36 脚引脚表、2.5–5.5V 供电、WiFi/BT 特性、焊盘几何与天线净空处理。"
+    },
+    {
+      "id": "cloud-agent-su03t",
+      "kind": "local",
+      "localPath": "cloudAgent/docs/su03t-module.md",
+      "sha256": "509a6b1f6489141a3d552849273ee5193a2eae74a21ca218498c9dbfcb98eb16",
+      "note": "SU-03T 建库记录：18 脚引脚表、3V3 是输出、功放与喇叭选型、烧录口区分（B0/B1 调试、B6/B7 串口烧录）。"
+    },
+    {
+      "id": "cloud-agent-su23t",
+      "kind": "local",
+      "localPath": "cloudAgent/docs/su23t-module.md",
+      "sha256": "e9dd739f091edd16741dcc0fffc213bcd7f4db6f692e3a41cadfc286e7fcc3ed",
+      "note": "SU-23T 建库记录：3.3V 输入（1 脚是电源输入不是输出）、超低功耗待机、与 SU-03T 的封装兼容与电气差异。"
+    },
+    {
+      "id": "cloud-agent-su63t",
+      "kind": "local",
+      "localPath": "cloudAgent/docs/su63t-module.md",
+      "sha256": "f11c541bf2431d2ac8642be43197a180b7756e6d2249fc9331475d900e49e394",
+      "note": "SU-63T 建库记录：蓝牙双模特性、底部 7.5mm 天线区与 3mm 禁布、18 脚引脚表、UART1 烧录。"
+    },
+    {
+      "id": "aimachip-official",
+      "kind": "pending",
+      "note": "厂商侧证据待补固定链接：官方文档中心 https://help.aimachip.com/ 与各模组规格书（CI-03T1/2-V1.3、CI-73T-V1.1、CI-95C-V1.1、SU-03T1-V2.1、SU-23T-V1.1、SU-63T-V1.0、JL-17T1-V1.3）、参数对比图与原理图/封装图目前只存在于厂商网站和本地文件，未随仓库发布，无可登记的 Git 仓库或参考库相对路径。本次按本地 PDF 与官网页面逐项静态核对（2026-12-07），正式发布前需要确认转载授权或补充长期可访问的固定链接。"
+    }
+  ]
+}

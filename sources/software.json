@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "module": "software",
+  "sources": [
+    {
+      "id": "cloud-agent-software-knowledge",
+      "kind": "local",
+      "localPath": "cloudAgent/src/db/softwareKnowledge.ts",
+      "sha256": "a9ccbf2476cc0070671a554566e40140169b59ca73554dc52dde8ed81e9ea08e",
+      "note": "软件知识库与软件 Skill 的默认种子、检索与注入实现；已迁移到文档站，本地仅作缓存回退。"
+    }
+  ]
+}

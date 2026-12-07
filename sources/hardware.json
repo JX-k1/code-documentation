@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "module": "hardware",
+  "sources": [
+    {
+      "id": "cloud-agent-readme",
+      "kind": "local",
+      "localPath": "cloudAgent/readme.md",
+      "sha256": "e966e67f5c886a47b8d8791346f84045ef415447fbe4fd8b0d8c8392be89496d",
+      "note": "KiCad 生成链、器件选型工具循环、器件目录、自建库、电气 lint、运行配置与部署的主来源。"
+    },
+    {
+      "id": "cloud-agent-kicad-spec",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/kicadSpec.ts",
+      "sha256": "44a3f61f2235352f5086621dac28a20e17a7dc16bb4d6ab441f01ce38d4a345e",
+      "note": "design.yaml 生成/修复提示词、板级规则与内置基线器件目录（catalog 模式的回退名单）。"
+    },
+    {
+      "id": "cloud-agent-design-domain",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/designDomain.ts",
+      "sha256": "02805e6f6a14e3e919e391049abca7e0a0097d6ca314afc541f9daf38355cdd7",
+      "note": "板框按器件数的选择建议、电源与网络命名、安装孔等硬约束的提示词来源。"
+    },
+    {
+      "id": "cloud-agent-kicad-auto",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/kicadAuto.ts",
+      "sha256": "6e709820f3bac32254f7c72b8d6df036bc9a77bbefd36a38058f7d801adfe6a7",
+      "note": "生成 → 编译 → ERC/DRC → 板框阶梯 → AI 修复的多轮尝试与阶段回调。"
+    },
+    {
+      "id": "cloud-agent-kicad-preview",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/kicadPreview.ts",
+      "sha256": "09f4afced0a2e362040cb994468ff5884bd1bdf89685e2d3c4596562ac815bc0",
+      "note": "Traceforge/generate.py 编译、kicad-cli 导出与 ERC/DRC 指标、预览产物。"
+    },
+    {
+      "id": "cloud-agent-kicad-design",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/kicadDesign.ts",
+      "sha256": "05773b90101cbcaf8af364bacc4d75dbe4bca1556a0f7e133d27e7153048e005",
+      "note": "额度校验、Token 记账、版本保存与产物归档。"
+    },
+    {
+      "id": "cloud-agent-kicad-lint",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/kicadElecLint.ts",
+      "sha256": "1f33f6875f688c8f9fc189037c003d0ecbca7e2bd8c89d99923c06fa9d7d71ba",
+      "note": "确定性电气 lint：error 进修复轮、warning 只记日志；引脚名/网络名纠正与稳压器自动补齐。"
+    },
+    {
+      "id": "cloud-agent-spec-parts",
+      "kind": "local",
+      "localPath": "cloudAgent/src/db/hardwareSpecParts.ts",
+      "sha256": "80a2a0113b18182ae202ee67335410ff97a7b2d403a1412ad5f9104ff2dab12e",
+      "note": "后台器件目录表结构与状态：分类、引脚、内部已集成、启用与试跑字段、分页与筛选。"
+    },
+    {
+      "id": "cloud-agent-spec-verify",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/specPartVerify.ts",
+      "sha256": "134cc1dd1173da317414e49bc012b7ec8b0b248acd0a26769cad148447c77335",
+      "note": "试跑门禁：120×100 单器件最小板、所有引脚接 GND、DRC 0 错误、无未连接、容忍 malformed_courtyard。"
+    },
+    {
+      "id": "cloud-agent-kicad-library",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/kicadLibrary.ts",
+      "sha256": "4be4db3243e58086d59222250e36ec572e9f00874c524d02dd94e0a8714dd498",
+      "note": "本机 KiCad 库 + data/kicad-curated 自建库的扫描、检索（search_parts/get_part）、导入与索引刷新。"
+    },
+    {
+      "id": "cloud-agent-module-profiles",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/moduleProfiles.ts",
+      "sha256": "df104b505d24b10ab68e7533301fea388c88ebb4eafb3a5094d5fc4422e236ee",
+      "note": "内置模组资料：7 个语音模组与 ESP32-S3 的音频链路、供电方向、串口约束，以及功能块收敛规则。"
+    }
+  ]
+}

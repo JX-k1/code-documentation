@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "module": "stm32",
+  "sources": [
+    {
+      "id": "stm32cubef1",
+      "kind": "git",
+      "repository": "https://github.com/STMicroelectronics/STM32CubeF1",
+      "localPath": "code-examples-stm32/STM32CubeF1",
+      "ref": "d12e75247d5bcedc734f829b394517ab4c2726e3",
+      "version": "v1.8.7",
+      "note": "ST 官方 F1 固件仓，检出 tag v1.8.7；HAL 驱动与 CMSIS 设备头是其嵌套子模块（fee494a / c8e9a4a，由该 tag 自身记录），见锚点仓 README。",
+      "paths": [
+        "Drivers/STM32F1xx_HAL_Driver/Inc",
+        "Drivers/CMSIS/Device/ST/STM32F1xx/Include",
+        "Projects/STM32F103RB-Nucleo/Templates",
+        "Projects/STM32F103RB-Nucleo/Examples/GPIO/GPIO_IOToggle",
+        "Projects/STM32F103RB-Nucleo/Examples/UART/UART_Printf",
+        "Projects/STM32F103RB-Nucleo/Examples/I2C/I2C_TwoBoards_ComPolling",
+        "Projects/STM32VL-Discovery"
+      ]
+    },
+    {
+      "id": "examples-anchor",
+      "kind": "git",
+      "repository": "https://github.com/JX-t11/code-examples-stm32",
+      "localPath": "code-examples-stm32",
+      "ref": "0f936a25eb873f5b23094886813da66f2f703de6",
+      "note": "私有锚点仓：固定 STM32CubeF1 v1.8.7 子模块、路径约定与 Blue Pill 边界说明；暂无实际示例工程。",
+      "paths": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "bluepill-board",
+      "kind": "pending",
+      "note": "Blue Pill（STM32F103C8T6）实物记录待补：板载晶振、LED/按键引脚、供电与调试器接线未核实；当前板型仅为用户口头确认，不支持任何板级事实结论。"
+    }
+  ]
+}

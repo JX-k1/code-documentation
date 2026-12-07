@@ -31,12 +31,34 @@ kind: guide
 | `get_page` | 按路由读取包含 frontmatter 的完整 Markdown |
 | `get_navigation` | 读取站点导航树 |
 
-先调用 `list_pages`，再选择已出现的 facet 值。知识类页面使用 `contentTypes: ["knowledge"]`；全站指南使用 `doc`；项目发布记录使用 `changelog`。
+先调用 `list_pages`，再选择已出现的 facet 值。当前模块有 `software`、`platform`、`hardware`、`examples`、`aimachip`、`esp32`、`stm32`；知识类页面使用 `contentTypes: ["knowledge"]`，全站指南使用 `doc`，项目发布记录使用 `changelog`。
 
 ```json
 {
   "contentTypes": ["knowledge"],
   "filters": { "module": "esp32", "reviewStatus": "source-checked" }
+}
+```
+
+软件/平台页面示例：
+
+```json
+{
+  "query": "验收清单",
+  "contentTypes": ["knowledge"],
+  "filters": { "module": "software" },
+  "limit": 5
+}
+```
+
+硬件/示例页面示例：
+
+```json
+{
+  "query": "天气钟",
+  "contentTypes": ["knowledge"],
+  "filters": { "module": "examples" },
+  "limit": 5
 }
 ```
 
@@ -63,7 +85,8 @@ kind: guide
 
 - `chip: esp32-s3` 只匹配该值，通用资料的 `esp32-family` 需要另行搜索。
 - `sdkVersion: v5.5.4` 不包含 `mixed`；概览与跨版本资料需要单独发现。
-- 筛选 `reviewStatus: source-checked` 可以排除待核实模板，正文仍需查看验证边界。
+- `module: software` / `platform` 的页面通常 `chip: none`、`framework: n/a`、`sdkVersion: n/a`；`module: hardware` 使用 `framework: kicad`。`n/a` 表示不绑定，不是缺失值。
+- 筛选 `reviewStatus: source-checked` 可以排除待核实模板，正文仍需查看验证边界；`module: examples` 的示例产品是 `needs-review`，表示方案示例、未整机实测。
 - Blume 的工具参数 `version` 指站点归档版本。SDK 基线使用 `filters.sdkVersion`。
 
 读完文档后，使用现有代码检索工具在 `reference-code` 核对 API 签名、实现和依赖，再应用到当前工程。`sources` 是来源 ID 数组，完整信息在模块版本页和仓库的 `sources/<module>.json` 中。工具返回的 facets 用来定位适用范围；`get_page` 返回完整来源字段和正文。

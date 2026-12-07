@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "hardware",
+  "title": "硬件设计",
+  "description": "基于 KiCad 的 2 层板生成链、design.yaml 与内置器件目录、布局约束、ERC/DRC 与制造验证边界。",
+  "sidebar": [
+    "/hardware",
+    "/hardware/overview",
+    "/hardware/design-spec",
+    "/hardware/design-guidelines",
+    "/hardware/verification"
+  ]
+}

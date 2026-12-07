@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "aimachip",
+  "title": "机芯智能",
+  "description": "机芯智能（aimachip）离线语音模组资料：CI-03T、CI-73T、CI-95C、SU-03T、SU-23T、SU-63T、JL-17T1 的供电、音频、串口、封装约束与平台自建库映射。",
+  "sidebar": [
+    "/aimachip",
+    "/aimachip/versions",
+    {
+      "label": "模组资料",
+      "items": [
+        "/aimachip/modules/ci-03t",
+        "/aimachip/modules/ci-73t",
+        "/aimachip/modules/ci-95c",
+        "/aimachip/modules/su-03t",
+        "/aimachip/modules/su-23t",
+        "/aimachip/modules/su-63t",
+        "/aimachip/modules/jl-17t1"
+      ]
+    },
+    {
+      "label": "设计指南",
+      "items": [
+        "/aimachip/guides/power-and-audio",
+        "/aimachip/guides/uart-and-flashing"
+      ]
+    }
+  ]
+}

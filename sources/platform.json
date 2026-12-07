@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "module": "platform",
+  "sources": [
+    {
+      "id": "cloud-agent-readme",
+      "kind": "local",
+      "localPath": "cloudAgent/readme.md",
+      "sha256": "e966e67f5c886a47b8d8791346f84045ef415447fbe4fd8b0d8c8392be89496d",
+      "note": "平台功能总说明：对话工具与文档站 MCP 配置、软件固件生成分支、硬件生成链与器件目录、自建库、运行配置、部署。"
+    },
+    {
+      "id": "cloud-agent-capability-catalog",
+      "kind": "local",
+      "localPath": "cloudAgent/src/server/services/capabilityCatalog.ts",
+      "sha256": "04f6982080765b7e333d814f3461cd819ef7809beec0521b193461655b1eb67f",
+      "note": "能力目录注入：模块/芯片、云服务、产品模板与已启用的器件目录条目（kind=component），以及推荐打分。"
+    },
+    {
+      "id": "cloud-agent-chat-service",
+      "kind": "local",
+      "localPath": "cloudAgent/src/server/services/chatService.ts",
+      "sha256": "e77f335f186e33be4ca77272770880d06af7a9eb3f2455e7bc7d88e73428d6c9",
+      "note": "对话工具循环、工具调用与用量累计。"
+    },
+    {
+      "id": "cloud-agent-chip-docs",
+      "kind": "local",
+      "localPath": "cloudAgent/src/mcp/chipDocs.ts",
+      "sha256": "16a6240bfa6e8e2165fd3242ffb04a63f3b0de6ff9c2b15026a3c938baa2c865",
+      "note": "文档站 MCP 客户端：内置默认地址与超时、数据库/环境变量优先级、工具封装、探活与熔断。"
+    },
+    {
+      "id": "cloud-agent-docs-settings",
+      "kind": "local",
+      "localPath": "cloudAgent/src/db/docsSettings.ts",
+      "sha256": "893e65861ce56f97d24d9d9f9461dc498f57b6eba7871302174f4b2320bcd96f",
+      "note": "文档站 MCP 设置表：MCP 地址、页面地址、启用开关、请求与握手超时的范围校验。"
+    },
+    {
+      "id": "cloud-agent-kicad-spec",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/kicadSpec.ts",
+      "sha256": "44a3f61f2235352f5086621dac28a20e17a7dc16bb4d6ab441f01ce38d4a345e",
+      "note": "design.yaml 规则与内置基线器件目录（catalog 模式回退）。"
+    },
+    {
+      "id": "cloud-agent-kicad-auto",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/kicadAuto.ts",
+      "sha256": "6e709820f3bac32254f7c72b8d6df036bc9a77bbefd36a38058f7d801adfe6a7",
+      "note": "生成 → 编译 → ERC/DRC → 板框阶梯与 AI 修复的多轮尝试逻辑。"
+    },
+    {
+      "id": "cloud-agent-kicad-preview",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/kicadPreview.ts",
+      "sha256": "09f4afced0a2e362040cb994468ff5884bd1bdf89685e2d3c4596562ac815bc0",
+      "note": "Python/Traceforge 生成器与 kicad-cli 依赖、编译输出、导出与 ERC/DRC 指标。"
+    },
+    {
+      "id": "cloud-agent-kicad-design",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/kicadDesign.ts",
+      "sha256": "05773b90101cbcaf8af364bacc4d75dbe4bca1556a0f7e133d27e7153048e005",
+      "note": "额度校验、Token 记账、版本保存与产物归档。"
+    },
+    {
+      "id": "cloud-agent-kicad-lint",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/kicadElecLint.ts",
+      "sha256": "1f33f6875f688c8f9fc189037c003d0ecbca7e2bd8c89d99923c06fa9d7d71ba",
+      "note": "确定性电气检查：稳压器缺失、电源输出冲突、保险丝旁路、串口按键、strapping 引脚、充电电流等。"
+    },
+    {
+      "id": "cloud-agent-spec-parts",
+      "kind": "local",
+      "localPath": "cloudAgent/src/db/hardwareSpecParts.ts",
+      "sha256": "80a2a0113b18182ae202ee67335410ff97a7b2d403a1412ad5f9104ff2dab12e",
+      "note": "器件目录表：分类、引脚、内部已集成、启用状态与试跑结果字段、分页与状态筛选。"
+    },
+    {
+      "id": "cloud-agent-spec-verify",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/specPartVerify.ts",
+      "sha256": "134cc1dd1173da317414e49bc012b7ec8b0b248acd0a26769cad148447c77335",
+      "note": "试跑门禁口径：120×100 单器件最小板、DRC 0 错误、无未连接焊盘、只容忍 malformed_courtyard。"
+    },
+    {
+      "id": "cloud-agent-kicad-library",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/kicadLibrary.ts",
+      "sha256": "4be4db3243e58086d59222250e36ec572e9f00874c524d02dd94e0a8714dd498",
+      "note": "本机 KiCad 库与 data/kicad-curated 自建库的扫描、检索、导入与索引刷新。"
+    },
+    {
+      "id": "cloud-agent-hardware-jobs",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/jobs.ts",
+      "sha256": "9728b596623a949d940554fa0c95886aec12c04b70bbc6e7395ed70464c7c4a5",
+      "note": "对话与工作台共用的异步生成任务：阶段、日志、取消与失败处理。"
+    },
+    {
+      "id": "cloud-agent-hardware-settings",
+      "kind": "local",
+      "localPath": "cloudAgent/src/db/hardwareSettings.ts",
+      "sha256": "1e6d0f5dc4ef6d173f3eabdbe1d4a9e252d575c2a8cd9a212db8848dc87e79d2",
+      "note": "硬件运行参数：产物目录、每日上限、工具循环时限、需求长度、网络器件库开关与下载配额、试跑门禁模式、对话内硬件开关。"
+    },
+    {
+      "id": "cloud-agent-software-settings",
+      "kind": "local",
+      "localPath": "cloudAgent/src/db/softwareSettings.ts",
+      "sha256": "3d43154ee9e2c9250742b28066f8b6ed5a66d13e72f83ce3b603b610477da830",
+      "note": "软件固件生成配置表：分支开关、在线构建、平台账号与接口地址、生成器与产物目录、超时与重试。"
+    },
+    {
+      "id": "cloud-agent-software-branch",
+      "kind": "local",
+      "localPath": "cloudAgent/src/server/services/softwareBranch.ts",
+      "sha256": "72c661d22183997a18abb046d2f8ccc7939c1953f35002c3bc6462743b3bd92f",
+      "note": "软件任务的分支判定：目标芯片名与能力字典精确匹配、正文扫描、off/auto/force 三态。"
+    },
+    {
+      "id": "cloud-agent-productjson-flow",
+      "kind": "local",
+      "localPath": "cloudAgent/src/server/services/productJsonFlow.ts",
+      "sha256": "7d3f01d01724546bc4292eb2f5d7f63ae17ca03b28c8c11710c1a4ccd559db94",
+      "note": "产品版本 JSON 分支：spec 生成、build/validate 修一次、可选的平台导入、训练与固件轮询、产物登记。"
+    }
+  ]
+}

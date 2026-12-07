@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "stm32",
+  "title": "STM32",
+  "description": "STM32F1 系列（Blue Pill STM32F103C8T6）Cube HAL 开发资料。",
+  "sidebar": [
+    "/stm32/versions",
+    "/stm32/guides/getting-started"
+  ]
+}

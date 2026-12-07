@@ -25,15 +25,15 @@ kind: standard
 | `title` / `description` | 页面用途与摘要 |
 | `type` | 模块资料为 `knowledge`；站点说明为 `doc` |
 | `module` | 注册 ID，与目录一致 |
-| `chip` | 小写标识；通用系列可用 `esp32-family` |
-| `framework` | 如 `esp-idf`；多框架为 `mixed`，未知为 `unconfirmed` |
-| `sdkVersion` | 如 `v5.5.4`；多版本为 `mixed`，未知为 `unconfirmed` |
+| `chip` | 小写标识；通用系列可用 `esp32-family`；不绑定芯片的软件/平台页用 `none` |
+| `framework` | 如 `esp-idf`；多框架为 `mixed`，未知为 `unconfirmed`；不绑定框架用 `n/a`，硬件生成页用 `kicad` |
+| `sdkVersion` | 如 `v5.5.4`；多版本为 `mixed`，未知为 `unconfirmed`；不绑定 SDK 用 `n/a` |
 | `kind` | `overview` / `source-map` / `guide` / `board` / `troubleshooting` / `example-index` / `standard` |
 | `provenance` | `curated` / `local-note` / `official-excerpt` |
 | `sources` | 当前模块来源清单中的 ID 数组 |
 | `reviewStatus` | `needs-review` 或 `source-checked` |
 
-页面正文说明适用条件、操作方法、关联源码、来源及验证边界。新页面加入模块侧栏；索引页链接到相关内容。内部链接使用 `/esp32/...` 这样的站点路由，源码路径使用仓库标识和相对路径，外部链接优先固定到提交。
+页面正文说明适用条件、操作方法、关联源码、来源及验证边界。新页面加入模块侧栏；索引页链接到相关内容。内部链接使用 `/<module>/...` 这样的站点路由，源码路径使用仓库标识和相对路径，外部链接优先固定到提交。
 
 页面标题由 frontmatter 的 `title` 自动显示；正文从导语或 `##` 小节开始，不再重复添加 `#` 一级标题。
 
@@ -45,7 +45,9 @@ Git 来源填写 `kind: git`、`repository`、`localPath`、40 位 `ref` 和实�
 
 `localPath` 相对于 `REFERENCE_CODE_ROOT`。`git.ref` 校验本地 HEAD，`paths` 校验存在性；本地记录的 SHA-256 校验文件内容。Git 工作区的修改仍需维护者审查，当前检查不会把 HEAD 一致视为文件内容全部一致。
 
-## 新增芯片模块
+## 新增模块
+
+当前模块包括 `software`、`platform`、`hardware`、`examples`、`aimachip`、`esp32`、`stm32`；模块不限于芯片，叙述型知识同样按 `modules/<id>.json` + `sources/<id>.json` + `docs/<id>/` 注册。示例产品使用独立 `examples` 模块，默认 `reviewStatus: needs-review`。
 
 在项目根目录执行，以下 `sample-chip` 仅为示例：
 
@@ -65,7 +67,7 @@ npm run new:module -- --id sample-chip --title "Sample Chip" --description "待�
 
 项目 Git 远端为 [JX-t11/code-documentation](https://github.com/JX-t11/code-documentation)。初始发布 `v0.1.0` 的 tag 对应提交 `45d9e37877e476bf3efc6051abfc35f4a835660f`。后续操作按维护者的授权范围执行，普通文档修改不自动创建新 tag 或 Release，也不改写已有发布。
 
-发布记录由 Blume 2.2.4 原生 `githubReleases()` 读取本项目 GitHub Releases（`prefix: changelog`、`owner: JX-t11`、`repo: code-documentation`），默认排除 draft / prerelease，最多读取 100 条，生成标题为 `Changelog` 的[更新日志](/changelog)。顶部英文导航 `Guides / ESP32 / Changelog` 分别进入通用指南、芯片资料与发布记录，`Guides` 侧栏的[发布维护指南](/releases)说明维护流程。保留 filesystem `docs/` 文档源，不在 `docs/changelog/` 再写一份记录，也不把 Blume 上游发布当作本项目发布。
+发布记录由 Blume 2.2.4 原生 `githubReleases()` 读取本项目 GitHub Releases（`prefix: changelog`、`owner: JX-t11`、`repo: code-documentation`），默认排除 draft / prerelease，最多读取 100 条，生成标题为 `Changelog` 的[更新日志](/changelog)。顶部导航由 `modules/*.json` 的 `title` 自动生成，`Guides` 侧栏的[发布维护指南](/releases)说明维护流程。保留 filesystem `docs/` 文档源，不在 `docs/changelog/` 再写一份记录，也不把 Blume 上游发布当作本项目发布。
 
 Release 使用内置 `type: changelog`，不填写 `module`、`chip`、`framework`、`sdkVersion`、`kind`、`provenance`、`sources`、`reviewStatus` 等技术资料字段。tag `v0.1.0` 会归一化为 `changelog.version: "0.1.0"`，路由为 `/changelog/v0-1-0`，与 SDK / MCP 归档版本独立。MCP 可用 `contentTypes: ["changelog"]` 查询各 Release，`list_pages` / `search_docs` 不列出自动 `/changelog` 索引，索引用 `get_page` 读取；`llms.txt` 列出 Release 链接，`llms-full.txt` 收录去掉 frontmatter 的正文。技术结论继续读当前 `knowledge` 的 SDK 基线、来源与验证记录。`check:sources` 只扫描本地 `docs/`，远端 Release 不参与该检查，也不能替代资料来源审核或支持 `source-checked`；不要为发布记录伪造 `sources` 条目。
 

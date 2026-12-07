@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "module": "examples",
+  "sources": [
+    {
+      "id": "cloud-agent-readme",
+      "kind": "local",
+      "localPath": "cloudAgent/readme.md",
+      "sha256": "d11bccaeb38743abe65301a9a9af00c815feeff717e9af4187108726ade07cab",
+      "note": "平台硬件生成链、管理后台与示例定位的主来源。"
+    },
+    {
+      "id": "cloud-agent-kicad-spec",
+      "kind": "local",
+      "localPath": "cloudAgent/src/hardware/kicadSpec.ts",
+      "sha256": "90d214742b10f605d9e000c3569f5ec453c018efde03591009cabcbac9e53be3",
+      "note": "内置器件目录与 design.yaml 规则，用于判断示例能否直接生成。"
+    },
+    {
+      "id": "hardware-product-weather-clock-doc",
+      "kind": "local",
+      "localPath": "cloudAgent/docs/hardware-product-esp32-weather-clock.md",
+      "sha256": "06d62d209b833d0dcc53df9b56d3114ed1c2d1d367c614def852073e8fa00441",
+      "note": "ESP32 温湿度天气钟的产品定义、方案与验收；硬件生成链已改为 KiCad，页面按方案参考保留。"
+    },
+    {
+      "id": "legacy-hardware-example-notes",
+      "kind": "pending",
+      "note": "环境节点、OLED 节点和 SG90 舵机示例的历史方案整理；原参考库条目与来源文档已随 tscircuit 链移除，缺少可追溯来源，页面保持 needs-review。"
+    }
+  ]
+}
